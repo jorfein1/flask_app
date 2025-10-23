@@ -1,0 +1,8 @@
+import pytest
+from app import app
+
+def test_homepage():
+    tester = app.test_client()
+    response = tester.get('/')
+    assert response.status_code == 200
+    assert b"Projects" in response.data or b"Welcome" in response.data
