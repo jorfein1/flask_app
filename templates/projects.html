@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}
+Projects • Jordan Fein
+{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1>Projects</h1>
+    <p>Selected projects below. Click through to demos for more detail.</p>
+
+    {% if projects and projects|length > 0 %}
+    <table class="project-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in projects %}
+        <tr>
+          <td>{{ p.title }}</td>
+          <td>{{ p.description }}</td>
+          <td>
+            {% if p.image_file_name %}
+              <img src="{{ url_for('static', filename=p.image_file_name) }}" alt="{{ p.title }}" style="max-width:200px; border-radius:8px;" />
+            {% endif %}
+          </td>
+          <td>
+            <a class="btn secondary" href="{{ url_for('delete_project', project_id=p.id) }}">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <!-- Existing static content as a fallback -->
+    <section class="project">
+      <h2>IU Student Privacy Dashboard (Prototype)</h2>
+      <img
+        src="{{ url_for('static', filename='privacy.png') }}"
+        alt="Screenshot mock of the IU Student Privacy Dashboard"
+      />
+      <p>
+        Built a student-facing dashboard to centralize what data the
+        university holds, how it is used, and how to manage sharing
+        preferences. I led user interviews, wrote the UX copy, and
+        implemented a basic front-end prototype with an event tracking plan
+        (page views, control toggles, and success funnels). Deliverables
+        included a governance outline and analytics plan.
+      </p>
+      <p>
+        <a
+          class="btn"
+          href="https://www.figma.com/make/DkjUYxrTXDJETQq2ccJh6l/Collaborative-Version-Control-Wireframe?node-id=0-1&p=f&t=6XZIF3ftOmlTrAaP-0"
+          target="_blank"
+          rel="noopener"
+          >Live Demo</a>
+      </p>
+    </section>
+
+    <section class="project">
+      <h2>Project Future Website</h2>
+      <img
+        src="{{ url_for('static', filename='future.png') }}"
+        alt="Project Future website showing the Management Committee dropdown and page layout"
+      />
+      <p>
+        Built a responsive, multi-page website for
+        <em>Project Future</em>, an IU student-led initiative that connects
+        student teams with small businesses and nonprofits. The site
+        centralizes workflows for applicants, clients, and committee members
+        with clear navigation and accessible UI.
+      </p>
+      <a
+        class="btn"
+        href="https://s9nzh2.csb.app/"
+        target="_blank"
+        rel="noopener"
+        >Live Demo</a>
+    </section>
+    {% endif %}
+
+    <p style="margin-top:1rem;"><a class="btn" href="{{ url_for('add_project') }}">Add Project</a></p>
+  </article>
+{% endblock %}

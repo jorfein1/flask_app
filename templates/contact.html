@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact • Jordan Fein
+{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1>Contact</h1>
+    <p>
+      Want to connect about a project, opportunity, or class work? Send a
+      note below.
+    </p>
+
+    <!-- Move these styles to static/styles.css when convenient -->
+    <style>
+      .error { color: #ffb4b4; font-size: 0.9rem; }
+      .form-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      textarea {
+        min-height: 160px; resize: vertical; padding: 0.6rem;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: #0f1014; color: var(--text);
+      }
+      select {
+        padding: 0.6rem; border: 1px solid var(--line); border-radius: 10px;
+        background: #0f1014; color: var(--text);
+      }
+      .note { color: var(--muted); font-size: 0.95rem; }
+      .hp { position: absolute; left: -9999px; }
+      .contact-direct { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+      .contact-direct a { word-break: break-word; }
+    </style>
+
+    <form
+      id="contactForm"
+      class="contact-form"
+      action="{{ url_for('thankyou') }}"
+      method="get"
+      novalidate
+    >
+      <!-- Honeypot -->
+      <input
+        class="hp"
+        type="text"
+        name="company"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+
+      <div class="form-row">
+        <label for="firstName">First name</label>
+        <input
+          id="firstName"
+          name="firstName"
+          type="text"
+          required
+          aria-required="true"
+          autocomplete="given-name"
+        />
+        <div class="error" id="err-firstName" aria-live="polite"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="lastName">Last name</label>
+        <input
+          id="lastName"
+          name="lastName"
+          type="text"
+          required
+          aria-required="true"
+          autocomplete="family-name"
+        />
+        <div class="error" id="err-lastName" aria-live="polite"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          aria-required="true"
+          autocomplete="email"
+          inputmode="email"
+          placeholder="you@example.com"
+        />
+        <div class="error" id="err-email" aria-live="polite"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="reason">Reason</label>
+        <select id="reason" name="reason" required aria-required="true">
+          <option value="" selected disabled>Choose one…</option>
+          <option>General question</option>
+          <option>Project collaboration</option>
+          <option>Opportunities / recruiting</option>
+          <option>Feedback on the website</option>
+          <option>Other</option>
+        </select>
+        <div class="error" id="err-reason" aria-live="polite"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          aria-required="true"
+          minlength="20"
+          maxlength="2000"
+          placeholder="How can I help? Please include any context, links, or timelines."
+        ></textarea>
+        <div class="error" id="err-message" aria-live="polite"></div>
+      </div>
+
+      <div class="form-row">
+        <label>
+          <input type="checkbox" id="copyMe" name="copyMe" />
+          Send me a copy
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Send</button>
+        <a
+          id="mailtoLink"
+          class="btn secondary"
+          href="#"
+          role="button"
+          data-email="jorfein@iu.edu"
+        >
+          Send via email app
+        </a>
+      </div>
+
+      <p class="note">
+        I usually reply within 1 to 2 days. By submitting, you agree to be
+        contacted at the email you provided.
+      </p>
+    </form>
+
+    <section class="contact-direct">
+      <h2>Other ways to reach me</h2>
+      <p>
+        Email:
+        <a href="mailto:jorfein@iu.edu">jorfein@iu.edu</a><br />
+        LinkedIn:
+        <a
+          href="https://www.linkedin.com/in/jordanefein/"
+          target="_blank"
+          rel="noopener"
+          >linkedin.com/in/jordanefein</a
+        ><br />
+        GitHub:
+        <a href="https://github.com/jorfein1" target="_blank" rel="noopener"
+          >github.com/jorfein1</a
+        >
+      </p>
+    </section>
+  </article>
+
+  <!-- Page-specific script (you can move this into static/scripts.js later) -->
+  <script>
+    (function () {
+      const f = document.getElementById("contactForm");
+      const mailto = document.getElementById("mailtoLink");
+
+      const YOUR_EMAIL =
+        mailto && mailto.dataset.email ? mailto.dataset.email : "jorfein@iu.edu";
+
+      function showError(el, msg = "") {
+        const err = document.getElementById("err-" + el.id);
+        if (err) err.textContent = msg;
+      }
+      function clearErrors() {
+        ["firstName", "lastName", "email", "reason", "message"].forEach(
+          (id) => showError({ id })
+        );
+      }
+      function validate() {
+        clearErrors();
+        let ok = true;
+        const fn = document.getElementById("firstName");
+        const ln = document.getElementById("lastName");
+        const em = document.getElementById("email");
+        const rs = document.getElementById("reason");
+        const msg = document.getElementById("message");
+
+        if (!fn.value.trim()) { showError(fn, "Please enter your first name."); ok = false; }
+        if (!ln.value.trim()) { showError(ln, "Please enter your last name."); ok = false; }
+        if (!em.validity.valid) { showError(em, "Please enter a valid email."); ok = false; }
+        if (!rs.value) { showError(rs, "Please choose a reason."); ok = false; }
+        if (msg.value.trim().length < 20) {
+          showError(msg, "Please provide at least 20 characters.");
+          ok = false;
+        }
+        return ok;
+      }
+
+      f.addEventListener("submit", (e) => { if (!validate()) e.preventDefault(); });
+
+      function updateMailto() {
+        const data = new FormData(f);
+        const subject = `Website contact: ${data.get("reason") || "Message"}`;
+        const lines = [
+          `Name: ${data.get("firstName") || ""} ${data.get("lastName") || ""}`,
+          `Email: ${data.get("email") || ""}`,
+          `Reason: ${data.get("reason") || ""}`,
+          "",
+          data.get("message") || "",
+        ];
+        mailto.href =
+          `mailto:${encodeURIComponent(YOUR_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      }
+
+      ["input", "change", "keyup"].forEach((evt) =>
+        f.addEventListener(evt, updateMailto)
+      );
+      updateMailto();
+    })();
+  </script>
+{% endblock %}

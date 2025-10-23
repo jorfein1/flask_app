@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+About • Jordan Fein
+{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1>About Me</h1>
+
+    <img
+      src="{{ url_for('static', filename='headshot.jpg') }}"
+      alt=""
+      class="about-photo"
+    />
+    <div class="resume-section">
+      <img
+        src="{{ url_for('static', filename='resume.png') }}"
+        alt="Resume of Jordan Fein"
+        class="resume-photo"
+      />
+      <p class="resume-label">Resume of Jordan Fein</p>
+    </div>
+
+    <p>
+      I am a graduate student in the MSIS program at Indiana University
+      focusing on cybersecurity and data governance. I enjoy building
+      practical tools that make privacy intuitive for end-users while giving
+      organizations the controls they need to operate securely. I am
+      especially interested in bridging the gap between business goals and
+      technical architectures.
+    </p>
+
+    <section>
+      <h2>Interests &amp; Skills</h2>
+      <p>
+        <strong>Interests:</strong> AI/ML applications in privacy dashboards
+        and digital twins, enterprise architecture (TOGAF/COBIT), identity &amp;
+        access management, experiment design &amp; product analytics, and
+        human-centered design. Outside of school, I like scrapbooking,
+        playing piano, hiking, reading, and mah-jongg.
+      </p>
+      <p>
+        <strong>Technical Skills:</strong> HTML/CSS/JavaScript; Python
+        (Pandas, NumPy, Matplotlib); SQL/SQLite; Git/GitHub; Visio; and
+        Figma. Comfortable with SAP concepts (MD04, CO15, ME2N), and
+        advanced Microsoft Excel, Tableau, and R.
+      </p>
+      <p>
+        <strong>Soft Skills:</strong> Stakeholder interviewing,
+        executive-ready slides, RACI/RASIC facilitation, and
+        cross-functional collaboration.
+      </p>
+    </section>
+  </article>
+{% endblock %}

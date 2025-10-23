@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home Page
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h1>Hello, I am <span class="accent">Jordan Fein</span>.</h1>
+        <p class="lead">
+          I am a May 2025 graduate of the Kelley School of Business Honors
+          Program at Indiana University Bloomington, where I earned my
+          Bachelor of Science in Business with a major in Information
+          Systems. This fall, I have begun pursuing my Master of Science in
+          Information Systems at Kelley, continuing to build on my passion
+          for using technology to solve complex business challenges.
+        </p>
+        <p>
+          In the summer of 2026, I will join RSM in Chicago as a Risk
+          Consulting Associate on the Cybersecurity team, excited to
+          contribute to a firm where I can grow professionally and make
+          meaningful impact! Below you will find my background, work samples,
+          and ways to connect.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="{{ url_for('about') }}">Learn more about me</a>
+          <a class="btn secondary" href="{{ url_for('projects') }}">See my projects</a>
+        </div>
+      </div>
+
+      <img
+        src="{{ url_for('static', filename='grad.jpg') }}"
+        alt="Photo of Jordan Fein"
+        class="hero-photo"
+      />
+    </div>
+  </section>
+{% endblock %}

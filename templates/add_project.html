@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Project • Jordan Fein
+{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1>Add Project</h1>
+    <form method="post" action="{{ url_for('add_project') }}">
+      <div class="form-row">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required />
+      </div>
+      <div class="form-row">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required rows="6"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="image_file_name">Image filename (place in static/)</label>
+        <input id="image_file_name" name="image_file_name" type="text" placeholder="e.g., project.png" />
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit">Add Project</button>
+        <a class="btn secondary" href="{{ url_for('projects') }}">Cancel</a>
+      </div>
+    </form>
+  </article>
+{% endblock %}
